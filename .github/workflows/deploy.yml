@@ -3,6 +3,7 @@ name: Deploy static site
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,7 +11,22 @@ permissions:
   id-token: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 --config htmlvalidate.json *.html
+
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages
