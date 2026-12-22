@@ -1,6 +1,6 @@
 # Шпаргалка по Python
 
-![Deploy static site](https://github.com/ЛОГИН/site-cicd/actions/workflows/deploy.yml/badge.svg)
+![Deploy static site](https://github.com/squamigera/site-cicd/actions/workflows/deploy.yml/badge.svg)
 
 Статический сайт с заметками по курсу «Информатика» и списком контрольных работ.
 
